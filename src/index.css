@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RoomCraft Studio — premium dark workspace design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Light fallback (we ship a dark-first product) */
+    --background: 240 10% 98%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+    --primary: 248 78% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 15%;
+    --muted: 240 5% 95%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 10% 15%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 248 78% 64%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* Surfaces — layered neutrals */
+    --background: 222 16% 7%;          /* app bg */
+    --surface-1: 222 14% 9%;           /* panels */
+    --surface-2: 220 13% 12%;          /* cards / tiles */
+    --surface-3: 220 12% 16%;          /* hover / inputs */
+    --canvas: 0 0% 100%;               /* room canvas (paper) */
+
+    --foreground: 210 20% 96%;
+    --foreground-dim: 220 10% 70%;
+    --foreground-muted: 220 8% 50%;
+
+    --card: 220 13% 11%;
+    --card-foreground: 210 20% 96%;
+    --popover: 220 14% 10%;
+    --popover-foreground: 210 20% 96%;
+
+    /* Brand — vivid indigo/violet */
+    --primary: 250 84% 66%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 258 92% 74%;
+
+    --secondary: 220 13% 14%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 220 13% 13%;
+    --muted-foreground: 220 8% 58%;
+
+    --accent: 220 13% 16%;
+    --accent-foreground: 210 20% 96%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 64% 48%;
+    --warning: 38 92% 58%;
+
+    --border: 220 12% 17%;
+    --border-strong: 220 12% 22%;
+    --input: 220 13% 14%;
+    --ring: 250 84% 66%;
+
+    /* Effects */
+    --gradient-primary: linear-gradient(135deg, hsl(250 84% 66%), hsl(268 88% 70%));
+    --gradient-surface: linear-gradient(180deg, hsl(222 14% 10%), hsl(222 16% 7%));
+    --gradient-canvas-glow: radial-gradient(ellipse at top, hsl(250 84% 66% / 0.06), transparent 60%);
+    --shadow-panel: 0 1px 0 hsl(0 0% 100% / 0.03) inset, 0 8px 24px -12px hsl(0 0% 0% / 0.4);
+    --shadow-tile: 0 1px 0 hsl(0 0% 100% / 0.04) inset, 0 1px 2px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 10px 40px -10px hsl(250 84% 30% / 0.45), 0 2px 8px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 0 1px hsl(250 84% 66% / 0.5), 0 0 20px hsl(250 84% 66% / 0.25);
+
+    --radius: 0.625rem;
+  }
+
+  html { color-scheme: dark; }
+
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+}
+
+@layer components {
+  .panel {
+    @apply bg-[hsl(var(--surface-1))] border border-border;
+    box-shadow: var(--shadow-panel);
+  }
+  .tile {
+    @apply bg-[hsl(var(--surface-2))] border border-border rounded-lg transition-all;
+    box-shadow: var(--shadow-tile);
+  }
+  .tile:hover {
+    @apply border-[hsl(var(--border-strong))] bg-[hsl(var(--surface-3))];
+  }
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.12em] text-[hsl(var(--foreground-muted))];
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(220 12% 90%) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(220 12% 90%) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border-strong)); border-radius: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.5); }
+}
+
+@layer utilities {
+  .surface-1 { background-color: hsl(var(--surface-1)); }
+  .surface-2 { background-color: hsl(var(--surface-2)); }
+  .surface-3 { background-color: hsl(var(--surface-3)); }
+  .text-dim { color: hsl(var(--foreground-dim)); }
+  .text-muted-2 { color: hsl(var(--foreground-muted)); }
+}
